@@ -336,6 +336,14 @@ body{background:var(--bg) radial-gradient(120% 55% at 50% -12%,light-dark(#e6e0f
 .focus a.btn{color:inherit}
 .focus .btn.primary{color:#3a2ca8}
 .pay{background:linear-gradient(135deg,light-dark(#ffffff,#1c1928) 45%,light-dark(#fff3f8,#2c1d26))}
+
+/* ===== 루틴 구분선·들여쓰기 (원본 맞춤) ===== */
+.rlist>.rgrp{border-top:1px solid var(--line);padding:14px 0}
+.rlist>.rgrp:first-child{border-top:1px solid var(--line);margin-top:12px}
+.rgrp>.btn[data-act=rest]{margin-left:56px;margin-top:2px}
+.rgrp>.btns{margin:4px 0 2px 56px}
+.rgrp>.sub{margin:6px 0 0}
+@media(max-width:380px){.rgrp>.btn[data-act=rest],.rgrp>.btns{margin-left:0}}
 </style>
 <meta name="theme-color" content="#3a2ca8">
 <link rel="manifest" href="manifest.webmanifest">
