@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b3a6ff"/>
+      <stop offset="0.55" stop-color="#8b7cf0"/>
+      <stop offset="1" stop-color="#5d4fd6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.22" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1edff"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fe0a8"/>
+      <stop offset="1" stop-color="#2fae6e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <!-- stars -->
+  <path d="M410 92l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#fff" opacity=".85"/>
+  <path d="M96 352l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#fff" opacity=".6"/>
+  <circle cx="430" cy="190" r="7" fill="#fff" opacity=".5"/>
+  <!-- shadow -->
+  <ellipse cx="256" cy="458" rx="118" ry="14" fill="#3b2fa6" opacity=".25"/>
+  <!-- body -->
+  <path d="M152 430c0-66 46-104 104-104s104 38 104 104c0 18-14 26-30 26H182c-16 0-30-8-30-26z" fill="url(#fur)"/>
+  <!-- sprout -->
+  <path d="M256 140c0-26 2-44 6-58" stroke="#2fae6e" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M260 84c-8-30-38-42-62-36 6 28 34 42 62 36z" fill="url(#leaf)"/>
+  <path d="M262 80c12-28 44-34 66-24-10 26-42 36-66 24z" fill="url(#leaf)"/>
+  <!-- ears -->
+  <path d="M138 214l-6-96c-1-12 12-19 21-11l70 62z" fill="url(#fur)"/>
+  <path d="M374 214l6-96c1-12-12-19-21-11l-70 62z" fill="url(#fur)"/>
+  <path d="M154 190l-5-62 46 40z" fill="#ffc6dc"/>
+  <path d="M358 190l5-62-46 40z" fill="#ffc6dc"/>
+  <!-- head -->
+  <ellipse cx="256" cy="250" rx="140" ry="118" fill="url(#fur)"/>
+  <!-- eyes -->
+  <ellipse cx="200" cy="250" rx="18" ry="22" fill="#2b2450"/>
+  <ellipse cx="312" cy="250" rx="18" ry="22" fill="#2b2450"/>
+  <circle cx="206" cy="241" r="7" fill="#fff"/>
+  <circle cx="318" cy="241" r="7" fill="#fff"/>
+  <circle cx="195" cy="258" r="3" fill="#fff" opacity=".8"/>
+  <circle cx="307" cy="258" r="3" fill="#fff" opacity=".8"/>
+  <!-- blush -->
+  <ellipse cx="166" cy="290" rx="22" ry="13" fill="#ffb3cf" opacity=".85"/>
+  <ellipse cx="346" cy="290" rx="22" ry="13" fill="#ffb3cf" opacity=".85"/>
+  <!-- nose & mouth -->
+  <path d="M248 276h16l-8 9z" fill="#ff8fb5"/>
+  <path d="M256 285q-4 14-18 12M256 285q4 14 18 12" stroke="#2b2450" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <!-- checklist card -->
+  <g transform="rotate(-4 256 392)">
+    <rect x="196" y="336" width="120" height="104" rx="16" fill="#ffffff" stroke="#d9d2ff" stroke-width="4"/>
+    <rect x="236" y="326" width="40" height="18" rx="7" fill="#8b7cf0"/>
+    <path d="M214 372l9 9 16-18" stroke="#2fae6e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="248" y="366" width="50" height="9" rx="4.5" fill="#cfc7ff"/>
+    <path d="M214 408l9 9 16-18" stroke="#2fae6e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="248" y="402" width="40" height="9" rx="4.5" fill="#cfc7ff"/>
+  </g>
+  <!-- paws -->
+  <ellipse cx="196" cy="400" rx="24" ry="20" fill="#ffffff" stroke="#e6e0ff" stroke-width="3"/>
+  <ellipse cx="316" cy="400" rx="24" ry="20" fill="#ffffff" stroke="#e6e0ff" stroke-width="3"/>
+</svg>

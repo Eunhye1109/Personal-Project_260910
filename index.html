@@ -22,11 +22,11 @@ p{margin:6px 0}
 .mute{color:var(--mute)}
 .eyebrow{font-size:13px;color:var(--pri);font-weight:700;margin:0}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .tb{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:8px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;margin:0;letter-spacing:-.03em}
-.logo svg{width:38px;height:38px;display:block}
-.yr{font-size:11px;font-weight:700;background:var(--soft);color:var(--pri);padding:2px 6px;border-radius:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;margin:0;letter-spacing:-.04em}
+.logo{flex:none}.logo svg{width:40px;height:40px;display:block;border-radius:11px;box-shadow:0 2px 8px color-mix(in srgb,var(--pri) 30%,transparent)}
+.yr{flex:none;font-size:11px;font-weight:800;background:var(--soft);color:var(--pri);padding:2px 7px;border-radius:7px;letter-spacing:.06em;line-height:1.5}
 .tr{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .cloud{font-size:12px;color:var(--mute)}
 .talknote{text-align:right;max-width:980px;margin:0 auto;padding:0 14px}
@@ -50,7 +50,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .chip.ok{background:var(--okbg);color:var(--ok)}
 .dd{font-size:13px;font-weight:700;color:var(--mute)}
 .th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:4px}
-.th h1{font-size:28px}
+.th h1{font-size:28px;font-weight:900;letter-spacing:-.04em}
 .dpk{margin-left:auto}
 .dpk>summary{list-style:none;cursor:pointer;color:var(--mute);font-size:14px;padding:10px 4px}
 .dpk>summary::before{content:"▸ "}.dpk[open]>summary::before{content:"▾ "}
@@ -101,6 +101,7 @@ details>summary{cursor:pointer}
 .sub{margin:8px 0}
 .sub>summary{list-style:none;font-size:14px;font-weight:700;color:var(--pri);padding:6px 0;min-height:36px}
 .sub>summary::before{content:"▸ "}.sub[open]>summary::before{content:"▾ "}
+.plus-sum.sub>summary{color:var(--ink)}.plus-sum.sub>summary::before{content:none}
 .mealdet>summary .rtt{font-weight:400}
 .meal{background:var(--soft2);border-radius:14px;padding:12px;margin:10px 0}
 .mh{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
@@ -229,9 +230,9 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 @media(max-width:600px){h1,.th h1,.sh2 h1{font-size:24px}.brand{font-size:18px}.cloud{display:none}main{padding:10px}.card{padding:14px;border-radius:16px}.vids{margin-left:0}table{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;width:36vw;background:var(--card)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<style>#talk{display:none!important}</style><meta name="theme-color" content="#5a4fcf">
+<meta name="theme-color" content="#5a4fcf">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1519,8 +1520,8 @@ function normDaily(o) {
 }
 // ===== 렌더 =====
 function header() {
-  return `<header class="top"><div class="tb"><p class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#8b7cf0"/><path d="M11 15l3-6 4 5h4l4-5 3 6v9c0 5-4 8-9 8s-9-3-9-8z" fill="#fff"/><circle cx="16" cy="21" r="1.6" fill="#4a3fb8"/><circle cx="24" cy="21" r="1.6" fill="#4a3fb8"/><path d="M18 25.5q2 1.5 4 0" stroke="#4a3fb8" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="24" r="1.6" fill="#f6b3cf"/><circle cx="26.5" cy="24" r="1.6" fill="#f6b3cf"/></svg></span>My Journey <span class="yr">2027</span></p>
-    <div class="tr"><button class="btn soft sm2" id="talk" hidden>Duet에게 말하기</button><span class="cloud" id="cloud" role="status">${esc(UI.cloud)}</span><button class="btn ghost sm2" data-act="sync" aria-label="최신 기록 동기화">동기화</button></div></div>
+  return `<header class="top"><div class="tb"><p class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 512 512"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#b3a6ff"/> <stop offset="0.55" stop-color="#8b7cf0"/> <stop offset="1" stop-color="#5d4fd6"/> </linearGradient> <radialGradient id="lgglow" cx="0.3" cy="0.22" r="0.6"> <stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/> <stop offset="1" stop-color="#ffffff" stop-opacity="0"/> </radialGradient> <linearGradient id="lgfur" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#ffffff"/> <stop offset="1" stop-color="#f1edff"/> </linearGradient> <linearGradient id="lgleaf" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#7fe0a8"/> <stop offset="1" stop-color="#2fae6e"/> </linearGradient> </defs> <rect rx="116" fill="url(#lgbg)"/> <rect rx="116" fill="url(#lgglow)"/> <path d="M410 92l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#fff" opacity=".85"/> <path d="M96 352l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#fff" opacity=".6"/> <circle cx="430" cy="190" r="7" fill="#fff" opacity=".5"/> <ellipse cx="256" cy="458" rx="118" ry="14" fill="#3b2fa6" opacity=".25"/> <path d="M152 430c0-66 46-104 104-104s104 38 104 104c0 18-14 26-30 26H182c-16 0-30-8-30-26z" fill="url(#lgfur)"/> <path d="M256 140c0-26 2-44 6-58" stroke="#2fae6e" stroke-width="9" stroke-linecap="round" fill="none"/> <path d="M260 84c-8-30-38-42-62-36 6 28 34 42 62 36z" fill="url(#lgleaf)"/> <path d="M262 80c12-28 44-34 66-24-10 26-42 36-66 24z" fill="url(#lgleaf)"/> <path d="M138 214l-6-96c-1-12 12-19 21-11l70 62z" fill="url(#lgfur)"/> <path d="M374 214l6-96c1-12-12-19-21-11l-70 62z" fill="url(#lgfur)"/> <path d="M154 190l-5-62 46 40z" fill="#ffc6dc"/> <path d="M358 190l5-62-46 40z" fill="#ffc6dc"/> <ellipse cx="256" cy="250" rx="140" ry="118" fill="url(#lgfur)"/> <ellipse cx="200" cy="250" rx="18" ry="22" fill="#2b2450"/> <ellipse cx="312" cy="250" rx="18" ry="22" fill="#2b2450"/> <circle cx="206" cy="241" r="7" fill="#fff"/> <circle cx="318" cy="241" r="7" fill="#fff"/> <circle cx="195" cy="258" r="3" fill="#fff" opacity=".8"/> <circle cx="307" cy="258" r="3" fill="#fff" opacity=".8"/> <ellipse cx="166" cy="290" rx="22" ry="13" fill="#ffb3cf" opacity=".85"/> <ellipse cx="346" cy="290" rx="22" ry="13" fill="#ffb3cf" opacity=".85"/> <path d="M248 276h16l-8 9z" fill="#ff8fb5"/> <path d="M256 285q-4 14-18 12M256 285q4 14 18 12" stroke="#2b2450" stroke-width="5" stroke-linecap="round" fill="none"/> <g transform="rotate(-4 256 392)"> <rect x="196" y="336" width="120" height="104" rx="16" fill="#ffffff" stroke="#d9d2ff" stroke-width="4"/> <rect x="236" y="326" width="40" height="18" rx="7" fill="#8b7cf0"/> <path d="M214 372l9 9 16-18" stroke="#2fae6e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/> <rect x="248" y="366" width="50" height="9" rx="4.5" fill="#cfc7ff"/> <path d="M214 408l9 9 16-18" stroke="#2fae6e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/> <rect x="248" y="402" width="40" height="9" rx="4.5" fill="#cfc7ff"/> </g> <ellipse cx="196" cy="400" rx="24" ry="20" fill="#ffffff" stroke="#e6e0ff" stroke-width="3"/> <ellipse cx="316" cy="400" rx="24" ry="20" fill="#ffffff" stroke="#e6e0ff" stroke-width="3"/> </svg></span>My Journey <span class="yr">2027</span></p>
+    <div class="tr"><a class="btn soft sm2" href="https://claude.ai/messages" target="_blank" rel="noopener" style="border:1px solid color-mix(in srgb,var(--pri) 25%,transparent)">Duet에게 말하기</a><span class="cloud" id="cloud" role="status">${esc(UI.cloud)}</span><button class="btn ghost sm2" data-act="sync" aria-label="최신 기록 동기화">동기화</button></div></div>
     <p class="talknote mini" id="talkNote"></p></header>`;
 }
 function bottomNav() {
